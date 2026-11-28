@@ -7,7 +7,7 @@
 
 body {
     overflow: hidden;
-    font-family: monospace;
+    font-family: monospace; 
 }
 
 #world {
@@ -97,3 +97,4 @@ body {
 #timeOfDay {
     font-size: 13px;
 }
+ 
