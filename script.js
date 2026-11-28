@@ -178,7 +178,7 @@ function growTree() {
         OGTree.style.display = "block";
     }
 }
-let wateringMode = false;
+let wateringMode = false; 
 
 function toggleWatering() {
     wateringMode = !wateringMode;
@@ -186,6 +186,7 @@ function toggleWatering() {
     console.log("watering");
         document.body.classList.add("watering");
         wateringStatus.textContent = "Watering can equipped!";
+        
     } else {
         document.body.classList.remove("watering");
         console.log("wateringno");
