@@ -168,7 +168,6 @@ function growTree() {
     SapTree.style.display = "none";
     bigTree.style.display = "none";
     Oak.style.display = "none";
-
     if (growthPoints >= 50) {
         Oak.style.display = "block";
     } else if (growthPoints >= 25) {
@@ -179,3 +178,18 @@ function growTree() {
         OGTree.style.display = "block";
     }
 }
+let wateringMode = false;
+
+function toggleWatering() {
+    wateringMode = !wateringMode;
+ if (wateringMode) {
+    console.log("watering");
+        document.body.classList.add("watering");
+        wateringStatus.textContent = "Watering can equipped!";
+    } else {
+        document.body.classList.remove("watering");
+        console.log("wateringno");
+        wateringStatus.textContent = "Watering can put away.";
+    }
+}
+waterButton.addEventListener("click", toggleWatering);

@@ -284,3 +284,8 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
     border: 1px solid #78966a;
     margin: 18px 0;
 }
+
+body.watering,
+body.watering * {
+    cursor: url("./assets/cursor/watering-can.png") 16 16, auto !important;
+}
