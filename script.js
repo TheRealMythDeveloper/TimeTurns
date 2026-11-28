@@ -7,14 +7,22 @@
     fertalizer,
     leafTrimmer
 ];*/
+
 const plantingScreen = document.getElementById("plantingScreen");
 const plantingButton = document.getElementById("plantButton");
 const plantingAnimation = document.getElementById("plantingAnimation");
 const seedDrop = document.getElementById("seedDrop");
 const soildBurst = document.getElementById("soilBurst");
 const plantedSeed = document.getElementById("plantedSeed");
-
+const waterButton = document.getElementById("waterButton");
 let treePlanted = localStorage.getItem("treePlantedAt");
+const wateringStatus = document.getElementById("wateringStatus");
+const wateringCooldown = document.getElementById("wateringCooldown");
+const growthTicker = document.getElementById("growthTicker");
+const WATER_COOLDOWN = 24*60*60*1000;
+let lastWateredAt = Number(localStorage.getItem("lastWateredAt")) || 0;
+let growthPoints = Number(localStorage.getItem("growthPoints")) || 0;
+
 function checkTree() {
     if (!treePlanted) {
         plantingScreen.style.display = "flex";
@@ -25,6 +33,7 @@ function checkTree() {
     }
 }
 function plantTree() {
+    
     treePlanted = Date.now();
     localStorage.setItem("treePlantedAt", treePlanted);
     plantingScreen.style.display = "none";
@@ -35,20 +44,22 @@ function plantTree() {
 plantingAnimation.style.display = "none";
 
 seedDrop.classList.remove("throwing");
-soildBurst.classList.remove("burst");
+soilBurst.classList.remove("burst");
 plantedSeed.style.display = "block";
-
+setTimeout(() => {
+    soildBurst.classList.add("burst");
+}, 1050);
     }, 1600);
 }
 plantingButton.addEventListener("click", plantTree);
 checkTree();
 function checkTime() {
     
-let time = document.getElementById("currentTime");
+let time = document.getElementById("currentTime"); 
  let now = new Date();
  let currentTime  = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
 
- time.innerHTML = currentTime;
+ time.innerHTML = currentTime; 
  setTimeout(checkTime, 1000);
 } 
 
@@ -60,7 +71,7 @@ if (hour >= 5 && hour < 8) {
     timeOfDay = "Dawn";
 } 
 else if (hour >= 8 && hour < 17) { 
-    timeOfDay = "Day";
+    timeOfDay = "Day"; 
 }
 else if (hour >= 17 && hour < 20) {
     timeOfDay = "Dusk";
@@ -69,21 +80,59 @@ else {
     timeOfDay = "Night"; 
 }
 
+waterButton.addEventListener("click", waterTree);
 
+ 
+ function waterTree() {
+    if (!localStorage.getItem("treePlantedAt")) {
+    wateringStatus.textContent = "Plant your tree first!";
+    return;
+}
+    let now = Date.now();
 
-function growTree() {
-    let OGTree = document.getElementById("treeOne");
-    let SapTree = document.getElementById("treeTwo");
-    let bigTree = Document.getElementById("treeThree");
-    let Oak = document.getElementById("treeFour");
-    let watered = true; //Placeholder
-    let days = dayCount;
-    if (OGTree && watered > days){
+    if (now - lastWateredAt < WATER_COOLDOWN) {
+        return;
+    }
+lastWateredAt = now;
+growthPoints++;
+
+localStorage.setItem("lastWateredAt", lastWateredAt);
+localStorage.setItem("growthPoints", growthPoints);
+updateWateringUI();
+ }
+
+ function updateWateringUI() {
+    if (!localStorage.getItem("treePlantedAt")) {
+    waterButton.disabled = true;
+    wateringStatus.textContent = "Plant your tree first!";
+    wateringCooldown.textContent = "No tree planted";
+    growthTicker.textContent = "Growth Points: 0";
+    return;
+}
+    let now = Date.now();
+
+    let timeRemaining = WATER_COOLDOWN - (now - lastWateredAt);
+    growthTicker.textContent = "Growth Points:" + growthPoints;
+
+    if (timeRemaining > 0) {
+        waterButton.disabled = true;
+        wateringStatus.textContent = "Your tree has been watered!"
+
+        let hours = Math.floor(timeRemaining /3600000);
+        let minutes = Math.floor((timeRemaining % 3600000)/60000);
+        let seconds = Math.floor((timeRemaining % 60000)/1000);
+        wateringCooldown.textContent = `Next watering in ${hours}h ${minutes}m ${seconds}s`;
+
+    } else {
+        waterButton.disabled = false;
+        wateringStatus.textContent = "Your tree needs some water!"
+        wateringCooldown.textContent = "Watering Available!"
 
     }
+ }
 
-}
-
+ updateWateringUI();
+ setInterval(updateWateringUI, 1000);
 function userVisit() {
     let userVisits = 0;
 
@@ -109,3 +158,24 @@ function leafClean() {
 
 
 
+function growTree() {
+    let OGTree = document.getElementById("treeOne");
+    let SapTree = document.getElementById("treeTwo");
+    let bigTree = document.getElementById("treeThree");
+    let Oak = document.getElementById("treeFour");
+
+    OGTree.style.display = "none";
+    SapTree.style.display = "none";
+    bigTree.style.display = "none";
+    Oak.style.display = "none";
+
+    if (growthPoints >= 50) {
+        Oak.style.display = "block";
+    } else if (growthPoints >= 25) {
+        bigTree.style.display = "block";
+    } else if (growthPoints >= 7) {
+        SapTree.style.display = "block";
+    } else {
+        OGTree.style.display = "block";
+    }
+}
