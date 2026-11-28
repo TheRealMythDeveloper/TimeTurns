@@ -1,31 +1,76 @@
+/*const toolUpgrade = [  
+    hands,  
+    hoe,
+    leafblower,
+    rake,
+    mulcher,
+    fertalizer,
+    leafTrimmer
+];*/
+const plantingScreen = document.getElementById("plantingScreen");
+const plantingButton = document.getElementById("plantButton");
+const plantingAnimation = document.getElementById("plantingAnimation");
+const seedDrop = document.getElementById("seedDrop");
+const soildBurst = document.getElementById("soilBurst");
+const plantedSeed = document.getElementById("plantedSeed");
+
+let treePlanted = localStorage.getItem("treePlantedAt");
+function checkTree() {
+    if (!treePlanted) {
+        plantingScreen.style.display = "flex";
+        plantedSeed.style.display = "none";
+
+    } else {
+        plantedSeed.style.display = "block";
+    }
+}
+function plantTree() {
+    treePlanted = Date.now();
+    localStorage.setItem("treePlantedAt", treePlanted);
+    plantingScreen.style.display = "none";
+    plantingAnimation.style.display = "block";
+
+    seedDrop.classList.add("throwing");
+    setTimeout(() => {
+plantingAnimation.style.display = "none";
+
+seedDrop.classList.remove("throwing");
+soildBurst.classList.remove("burst");
+plantedSeed.style.display = "block";
+
+    }, 1600);
+}
+plantingButton.addEventListener("click", plantTree);
+checkTree();
 function checkTime() {
-    let time = document.getElementById("currentTime");
-    let actualTime = document.getElementById("No clue How to get the time from device..");
-    if (time === actualTime) {
-        stop;
-    //placeholder for when I do more reaseaerch.
-} else {
-updateTime();
-spinWheel();
+    
+let time = document.getElementById("currentTime");
+ let now = new Date();
+ let currentTime  = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
 
-}
-}
-
-function spinWheel(){
-    let wheel = document.getElementById(dayNightWheel);
+ time.innerHTML = currentTime;
+ setTimeout(checkTime, 1000);
 } 
-function updateTime() {
-    let time = document.getElementById("currentTime");
-    let timeStamp = document.getElementById(timeOfDay);
-        //placeholder for when I do more reaseaerch.
-    let timePassed = "?"; //I have no clue how this will work.
-    let dayCount = 0;
 
-    if (timePassed >= 24) {
-    dayCount++;
-    let timePassed = 0;
+checkTime();
+ 
+let hour = new Date().getHours();
+
+if (hour >= 5 && hour < 8) {
+    timeOfDay = "Dawn";
+} 
+else if (hour >= 8 && hour < 17) { 
+    timeOfDay = "Day";
 }
+else if (hour >= 17 && hour < 20) {
+    timeOfDay = "Dusk";
 }
+else { 
+    timeOfDay = "Night"; 
+}
+
+
+
 function growTree() {
     let OGTree = document.getElementById("treeOne");
     let SapTree = document.getElementById("treeTwo");
@@ -59,19 +104,6 @@ function userVisit() {
 function leafClean() {
     // This is where I want to add the leaf cleaning part.
 }
- 
-
-
-
-const toolUpgrade [  
-    hands,  
-    hoe,
-    leafblower,
-    rake,
-    mulcher,
-    fertalizer,
-    leafTrimmer
-];
 
 
 
