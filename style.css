@@ -309,11 +309,34 @@ body.watering * {
 }@keyframes canTilt {
     0% {
         transform: rotate(0deg);
-    }
+    } 
     50% {
         transform: rotate(-25deg);
     }
     100% {
         transform: rotate(0deg);
+    }
+}
+.water-drop {
+    position: fixed;
+    width: 9px;
+    height: 13px;
+    border-radius: 50% 50% 50% 0;
+    background: #45c9ff;
+    box-shadow: 0 0 8px #45c9ff;
+    transform: rotate(-45deg);
+    pointer-events: none;
+    z-index: 1100;
+    animation: waterDropFall 0.7s ease-in forwards;
+}
+@keyframes waterDropFall {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(-45deg) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), 75px) rotate(-45deg) scale(0.6);
     }
 }
