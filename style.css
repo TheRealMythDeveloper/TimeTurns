@@ -241,8 +241,11 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
 #treeSidebar {
     position: absolute;
     top: 5%;
-    right: -70px;
-    transform: translateX(-50%);
+    right: 25px;
+transform: none;
+width: 220px;
+height: auto;
+    
     width: 220px;
     height: 750px;
     padding:20px;
@@ -277,7 +280,7 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
 }
 #waterButton:disabled {
     background-color: #777;
-    color: ddd;
+color: #ddd;
     cursor:not-allowed;
 }
 #treeSidebar hr {
@@ -288,4 +291,29 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
 body.watering,
 body.watering * {
     cursor: url("./assets/cursor/watering-can.png") 16 16, auto !important;
+}
+#wateringCursor {
+    position: fixed;
+    width: 64px;
+    height: 64px;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    pointer-events: none; 
+    display: none;
+    object-fit: contain;
+    transform-origin: center;
+}
+#wateringCursor.tilt {
+    animation: canTilt 0.2s ease;
+}@keyframes canTilt {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-25deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
 }

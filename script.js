@@ -63,7 +63,7 @@ let time = document.getElementById("currentTime");
  setTimeout(checkTime, 1000);
 } 
 
-checkTime();
+checkTime();     
  
 let hour = new Date().getHours();
 
@@ -80,7 +80,6 @@ else {
     timeOfDay = "Night"; 
 }
 
-waterButton.addEventListener("click", waterTree);
 
  
  function waterTree() {
@@ -128,7 +127,8 @@ updateWateringUI();
         wateringStatus.textContent = "Your tree needs some water!"
         wateringCooldown.textContent = "Watering Available!"
 
-    }
+    }  
+    growTree(); 
  }
 
  updateWateringUI();
@@ -154,7 +154,7 @@ function leafClean() {
     // This is where I want to add the leaf cleaning part.
 }
 
-
+ 
 
 
 
@@ -181,16 +181,64 @@ function growTree() {
 let wateringMode = false; 
 
 function toggleWatering() {
-    wateringMode = !wateringMode;
+    if (!localStorage.getItem("treePlantedAt")) return;
+
+    if (Date.now() - lastWateredAt < WATER_COOLDOWN) {
+        wateringStatus.textContent = "Your tree has already been watered!";
+         return; 
+    }
+        wateringMode = !wateringMode;
+
  if (wateringMode) {
     console.log("watering");
         document.body.classList.add("watering");
+                wateringCursor.style.display = "block";
+
         wateringStatus.textContent = "Watering can equipped!";
         
     } else {
         document.body.classList.remove("watering");
         console.log("wateringno");
+                wateringCursor.style.display = "none";
+
         wateringStatus.textContent = "Watering can put away.";
     }
 }
 waterButton.addEventListener("click", toggleWatering);
+let lastMouseX = 0;
+let lastMouseY = 0;
+let shakeAmount = 0;
+
+document.addEventListener("mousemove", function(event) {
+    if (!wateringMode) return;
+    let treeArea = document.getElementById("treeArea");
+    let rect = treeArea.getBoundingClientRect();
+    let overTree = 
+    event.clientX >=rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+
+    if (!overTree) return;
+    let movement = Math.abs(event.clientX - lastMouseX) + Math.abs(event.clientY - lastMouseY);
+    shakeAmount += movement;
+    lastMouseX = event.clientX;
+    lastMouseY = event.clientY;
+    if (shakeAmount >= 500)
+{
+    shakeAmount = 0;
+    waterTree();
+}
+    }); 
+
+    const wateringCursor = document.getElementById("wateringCursor");
+    document.addEventListener("mousemove", function(event) {
+        if (!wateringMode) return;
+        wateringCursor.style.display = "block";
+        wateringCursor.style.left = event.clientX +"px";
+        wateringCursor.style.top = event.clientY + "px";
+
+    });
+    document.addEventListener("mousedown", function() {
+        if(!wateringMode) return;
+    wateringCursor.classList.remove("tilt");
+    void wateringCursor.offsetWidth;
+    wateringCursor.classList.add("tilt");
+    })
