@@ -19,6 +19,7 @@ let treePlanted = localStorage.getItem("treePlantedAt");
 const wateringStatus = document.getElementById("wateringStatus");
 const wateringCooldown = document.getElementById("wateringCooldown");
 const growthTicker = document.getElementById("growthTicker");
+const treeArea = document.getElementById("treeArea");
 //const WATER_COOLDOWN = 24*60*60*1000;
 const WATER_COOLDOWN = 5000;
 /*REPLACE LATER*/ 
@@ -185,29 +186,35 @@ function leafClean() {
 
 function growTree() {
     let OGTree = document.getElementById("plantedSeed");
+    let sprout = document.getElementById("sprout");
     let SapTree = document.getElementById("treeTwo");
     let bigTree = document.getElementById("treeThree");
     let Oak = document.getElementById("treeFour");
-    let sprout = document.getElementById("sprout");
 
-    if (!OGTree || !SapTree || !bigTree || !Oak) return;
+    let stages = [OGTree, sprout, SapTree, bigTree, Oak];
 
-    OGTree.style.display = "none";
-    SapTree.style.display = "none";
-    bigTree.style.display = "none";
-    Oak.style.display = "none"; 
+    stages.forEach(tree => {
+        if (tree) tree.style.display = "none";
+    });
+
+    let currentTree;
 
     if (growthPoints >= 50) {
-        Oak.style.display = "block";
-    } 
-     else if (growthPoints >= 27) {
-        bigTree.style.display = "block";}
-    else if (growthPoints >= 15) {
-        SapTree.style.display = "block";
+        currentTree = Oak;
+    } else if (growthPoints >= 27) {
+        currentTree = bigTree;
+    } else if (growthPoints >= 15) {
+        currentTree = SapTree;
     } else if (growthPoints >= 7) {
-       sprout.style.display = "block";
+        currentTree = sprout;
     } else {
-        OGTree.style.display = "block";
+        currentTree = OGTree;
+    }
+
+    if (currentTree) {
+        currentTree.style.display = "block";
+    } else {
+        console.error("Missing tree growth stage for", growthPoints);
     }
 }
 growTree();
@@ -236,32 +243,32 @@ function toggleWatering() {
     }
 } 
 waterButton.addEventListener("click", toggleWatering);
-
+ 
 let lastMouseY = 0;
 
 
 document.addEventListener("mousemove", function(event) {
     if (!wateringMode) return;
 
-    const treeArea = document.getElementById("treeArea");
     const rect = treeArea.getBoundingClientRect();
+    const treeCenterX = rect.left + rect.width / 2;
 
     const overTree =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
+        Math.abs(event.clientX - treeCenterX) < 180 &&
+        event.clientY >= rect.top - 100 &&
+        event.clientY <= rect.bottom + 50;
 
     if (!overTree) {
         lastMouseX = null;
         lastShakeDirection = 0;
         shakeAmount = 0;
+        wateringStatus.textContent = "Shake over your tree!";
         return;
     }
 
     if (lastMouseX === null) {
         lastMouseX = event.clientX;
-        wateringStatus.textContent = "Shake over your tree!";
+        wateringStatus.textContent = "Shake to water!";
         return;
     }
 
@@ -271,16 +278,17 @@ document.addEventListener("mousemove", function(event) {
     if (Math.abs(movement) < 5) return;
 
     let direction = Math.sign(movement);
-
+ 
     if (lastShakeDirection !== 0 && direction !== lastShakeDirection) {
         shakeAmount += Math.abs(movement);
     }
 
     lastShakeDirection = direction;
 
-    wateringStatus.textContent = "Watering... " + Math.floor(shakeAmount) + "/40";
+    wateringStatus.textContent =
+        "Watering... " + Math.min(Math.floor(shakeAmount), 40) + "/40";
 
-    if (shakeAmount >= 40) {
+    if (shakeAmount >= 50) {
         if (waterTree()) {
             createWaterDrops(
                 rect.left + rect.width / 2,
@@ -296,23 +304,29 @@ document.addEventListener("mousemove", function(event) {
         }
     }
 });
+document.addEventListener("mousemove", function(event) {
+    if (!wateringMode) return;
 
-    document.addEventListener("mousemove", function(event) {
-        if (!wateringMode) return;
-        wateringCursor.style.display = "block";
-        wateringCursor.style.left = event.clientX +"px";
-        wateringCursor.style.top = event.clientY + "px";
-
-    });
+    wateringCursor.style.display = "block";
+    wateringCursor.style.left = event.clientX + "px";
+    wateringCursor.style.top = event.clientY + "px";
+});
 document.addEventListener("mousedown", function() {
     if (!wateringMode) return;
     wateringCursor.classList.add("pouring");
+    waterInterval = setInterval(() => {
+       let x = parseFloat(wateringCursor.style.left) + 15;
+       let y= parseFloat(wateringCursor.style.top) + 35;
+       createWaterDrops(x,y); 
+    }, 180);
 });
 
 document.addEventListener("mouseup", function() {
     wateringCursor.classList.remove("pouring");
+    clearInterval(waterInterval);
 });
 
 window.addEventListener("blur", function() {
     wateringCursor.classList.remove("pouring");
+    clearInterval(waterInterval);
 });
