@@ -486,3 +486,57 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
 #encourageText:focus {
     border-color: #587b46;
 }
+#windEffects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.wind-streak {
+    position: absolute;
+    width: 55px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: windDrift 4s ease-out forwards;
+}
+
+.wind-leaf {
+    position: absolute;
+    font-size: 17px;
+    opacity: 0;
+    animation: leafFloat 12s linear forwards;
+}
+
+@keyframes windDrift {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    20% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(100px, 12px);
+    }
+}
+
+@keyframes leafFloat {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.65;
+    }
+    50% {
+        transform: translate(50vw, -20px) rotate(90deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(110vw, 10px) rotate(180deg);
+    }
+}

@@ -363,3 +363,39 @@ backgroundMusic.play().catch(() => {
         backgroundMusic.play();
     }, { once: true });
 });
+
+
+const windEffects = document.getElementById("windEffects");
+
+function createWind() {
+    const stake = document.createElement("div");
+    stake.className = "wind-streak";
+stake.style.left = Math.random() * 85 + "%";
+stake.style.top = Math.random() * 85 + "%";
+
+    windEffects.appendChild(stake);
+
+    setTimeout(() => stake.remove(), 4500);
+}
+
+function createLeaf() {
+    const leaf = document.createElement("div");
+    leaf.className = "wind-leaf";
+    leaf.textContent = ["🍃", "🍂"][Math.floor(Math.random() * 2)];
+
+    leaf.style.top = Math.random() * 75 + "%";
+    leaf.style.left = "-30px";
+
+    windEffects.appendChild(leaf);
+
+    setTimeout(() => leaf.remove(), 9000);
+}
+
+function windLoop() {
+    if (Math.random() < 0.65) createWind();
+    if (Math.random() < 0.25) createLeaf();
+
+    setTimeout(windLoop, 1500 + Math.random() * 2500);
+}
+
+windLoop();
