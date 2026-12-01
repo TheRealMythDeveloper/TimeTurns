@@ -28,7 +28,6 @@ body {
 #sky {
     position: absolute;
     inset: 0;
-    background-image: url("assets/backgrounds/sky.png");
     background-size: cover;
     background-position: center;
 }
@@ -221,7 +220,14 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
         transform: translateX(-50%) scale(7);
     }
 }
-
+#sprout {
+    display: none;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+     
+    pointer-events: none; 
+}
 #plantedSeed {
     display: none;
     width: 35px;
@@ -242,13 +248,8 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
     position: absolute;
     top: 5%;
     right: 25px;
-transform: none;
-width: 220px;
-height: auto;
-    
     width: 220px;
-    height: 750px;
-    padding:20px;
+    padding: 20px;
     background: rgba(35, 55, 42, 0.9);
     color: white;
     border: 2px solid #78966a;
@@ -288,10 +289,7 @@ color: #ddd;
     margin: 18px 0;
 }
 
-body.watering,
-body.watering * {
-    cursor: url("./assets/cursor/watering-can.png") 16 16, auto !important;
-}
+
 #wateringCursor {
     position: fixed;
     width: 64px;
@@ -303,40 +301,51 @@ body.watering * {
     display: none;
     object-fit: contain;
     transform-origin: center;
+} 
+#wateringCursor {
+    transition: transform 0.15s ease;
 }
-#wateringCursor.tilt {
-    animation: canTilt 0.2s ease;
-}@keyframes canTilt {
-    0% {
-        transform: rotate(0deg);
-    } 
-    50% {
-        transform: rotate(-25deg);
-    }
-    100% {
-        transform: rotate(0deg);
-    }
+
+#wateringCursor.pouring {
+    transform: rotate(-30deg);
 }
 .water-drop {
     position: fixed;
-    width: 9px;
-    height: 13px;
+    width: 90px;
+    height: 130px;
     border-radius: 50% 50% 50% 0;
     background: #45c9ff;
     box-shadow: 0 0 8px #45c9ff;
-    transform: rotate(-45deg);
     pointer-events: none;
-    z-index: 1100;
-    animation: waterDropFall 0.7s ease-in forwards;
+    z-index: 11000;
+    animation: waterDropFall 0.8s ease-in forwards;
 }
+
 @keyframes waterDropFall {
     0% {
         opacity: 1;
         transform: translate(0, 0) rotate(-45deg) scale(1);
     }
-
+    40% {
+        opacity: 1;
+    }
     100% {
         opacity: 0;
-        transform: translate(var(--drift), 75px) rotate(-45deg) scale(0.6);
+        transform: translate(var(--drift), 90px) rotate(25deg) scale(0.6);
     }
 }
+*{
+  cursor: url("./assets/cursor/arrow.png") 16 16, auto !important;
+}
+body.watering,
+body.watering * {
+    cursor: none !important;
+}
+#treeArea {
+    width: 220px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
