@@ -22,9 +22,9 @@ const wateringStatus = document.getElementById("wateringStatus");
 const wateringCooldown = document.getElementById("wateringCooldown");
 const growthTicker = document.getElementById("growthTicker");
 const treeArea = document.getElementById("treeArea");
-//const WATER_COOLDOWN = 24*60*60*1000;
+const WATER_COOLDOWN = 24*60*60*1000;
 
-/*REPLACE LATER*/ 
+
 let waterInterval = null;
 let lastWateredAt = Number(localStorage.getItem("lastWateredAt")) || 0;
 let growthPoints = Number(localStorage.getItem("growthPoints")) || 0;
