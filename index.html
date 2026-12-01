@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+
+<audio id="backgroundMusic" loop autoplay>
+    <source src="assets/the_mountain-nature-world-146125.mp3" type="audio/mpeg">
+</audio>
+
+
 <img id="wateringCursor" src="assets/cursor/watering-can.png" alt="">
     <main id="world">
         <div id="sky">
@@ -23,6 +30,19 @@
         </button>
     </div>
 </div>
+<div id="encourageScreen">
+    <div id="encourageCard">
+        <h1>Encourage your Seed!</h1>
+        <p>
+           Even the smallest things deserve support! <br>
+           Show this tree some love, and share your kind thoughts with it!
+        </p>
+        <input type="text" id="encourageText">
+        <button id="encourageSend">
+           #HugATree
+        </button>
+    </div>
+</div>
 <aside id="treeSidebar">
 <h2>Tree Care</h2>
 <p id="wateringStatus">Your Tree is Waiting...</p>
@@ -31,6 +51,10 @@
 <hr>
 <h3>Growth Progress!</h3>
 <p id="growthTicker">Growth Points: 0</p> 
+<hr>
+<h3>Help your Tree!</h3>
+<p>Share some positive thoughts!</p>
+<button id="encourageButton">Encourage</button>
 </aside>
  
   
@@ -40,11 +64,15 @@
 </div> 
 
  
-<section id="treeArea">
-    <img src="assets/tree/seed.png" id="plantedSeed" alt="Your planted seed">
-        <img src="assets/tree/sprout.png" id="sprout" alt="Your planted seed">
 
+   <section id="treeArea">
+    <img src="assets/tree/seed.png" id="plantedSeed" alt="">
+    <img src="assets/tree/sprout.png" id="sprout" alt="">
+    <img src="assets/tree/saplinh.png" id="treeTwo" alt="">
+    <img src="assets/tree/medTree.png" id="treeThree" alt="">
+    <img src="assets/tree/finalTree.png" id="treeFour" alt="">
 </section>
+
 
 <div id="dirt"></div> 
 <div id="timeDisplay"> 

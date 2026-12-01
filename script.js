@@ -15,13 +15,15 @@ const seedDrop = document.getElementById("seedDrop");
 const soildBurst = document.getElementById("soilBurst");
 const plantedSeed = document.getElementById("plantedSeed");
 const waterButton = document.getElementById("waterButton");
+const encourageButton = document.getElementById("encourageButton");
+
 let treePlanted = localStorage.getItem("treePlantedAt");
 const wateringStatus = document.getElementById("wateringStatus");
 const wateringCooldown = document.getElementById("wateringCooldown");
 const growthTicker = document.getElementById("growthTicker");
 const treeArea = document.getElementById("treeArea");
 //const WATER_COOLDOWN = 24*60*60*1000;
-const WATER_COOLDOWN = 5000;
+
 /*REPLACE LATER*/ 
 let waterInterval = null;
 let lastWateredAt = Number(localStorage.getItem("lastWateredAt")) || 0;
@@ -288,7 +290,7 @@ document.addEventListener("mousemove", function(event) {
     wateringStatus.textContent =
         "Watering... " + Math.min(Math.floor(shakeAmount), 40) + "/40";
 
-    if (shakeAmount >= 50) {
+    if (shakeAmount >= 45) {
         if (waterTree()) {
             createWaterDrops(
                 rect.left + rect.width / 2,
@@ -329,4 +331,35 @@ document.addEventListener("mouseup", function() {
 window.addEventListener("blur", function() {
     wateringCursor.classList.remove("pouring");
     clearInterval(waterInterval);
+});
+let encouragePanel = document.getElementById("encourageScreen");
+
+let encourageSend = document.getElementById("encourageSend");
+
+function encourageTree() {
+let encouragePanel = document.getElementById("encourageScreen");
+encouragePanel.style.display = "flex";
+let encourageSend = document.getElementById("encourageSend");
+}
+
+
+function hugATree() {
+let encouragePanel = document.getElementById("encourageScreen");
+
+let encourageSend = document.getElementById("encourageSend");
+encouragePanel.style.display = "none";
+document.getElementById('encourageText').value='';
+}
+
+encourageSend.addEventListener("click", hugATree);
+encourageButton.addEventListener("click", encourageTree);
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+backgroundMusic.volume = 0.10;
+
+backgroundMusic.play().catch(() => {
+    document.addEventListener("click", function() {
+        backgroundMusic.play();
+    }, { once: true });
 });

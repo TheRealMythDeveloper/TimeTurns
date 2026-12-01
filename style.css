@@ -53,7 +53,7 @@ body {
 
 /* Tree */
 
-
+  
 
 #tree {
     font-size: 90px;
@@ -216,8 +216,8 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.35);
 }
 #sprout {
     display: none;
-    width: 50px;
-    height: 50px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
      
     pointer-events: none; 
@@ -347,4 +347,142 @@ body.watering * {
     display: flex;
     justify-content: center;
     align-items: flex-end;
+}
+
+#treeTwo {
+    display: none;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+     
+    pointer-events: none;
+    filter: grayscale(50%);
+}
+
+#treeThree {
+    display: none;
+    width: 400px;
+    height: 400px;
+    transform: translateY(5%);
+    object-fit: contain;
+     
+    pointer-events: none;
+}
+#treeFour {
+    display: none;
+    width: 700px;
+    height:700px;
+    object-fit: contain;
+     
+    pointer-events: none;
+}
+
+
+#encourageButton {
+    padding: 12px;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    
+    border-radius: 6px;
+    background: #587b46;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+width: 100%;
+}
+#encourageButton:hover {
+    background: #426436;
+}
+h3 {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+/*<div id="encourageScreen">
+    <div id="encourageCard">
+        <h1>A New Beginning!</h1>
+        <p>
+            Every amazing thing starts somewhere.. <br>
+            Even trees! Will you care for this seed as it grows to its potential?
+        </p>
+        <button id="encourageSend">
+            Plant your seed
+        </button>
+    </div>
+</div>*/
+
+
+#encourageScreen{
+    position:absolute;
+    inset: 0;
+    z-index: 20;
+ 
+    display: none;
+    justify-content: center;
+    align-items: center;
+background: rgba(12,25,20,0.75);
+backdrop-filter: blur(5px);
+
+}
+
+#encourageCard {
+width:min(85%, 500px);
+padding: 45px 30px;
+text-align: center;
+
+background: #e9dfc5;
+color: #493d2e;
+border: 5px solid #8c7551;
+border-radius: 12px;
+box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+
+}
+#encourageCard h1{
+    font-size: 32px;
+    margin-bottom: 20px;
+
+}
+#encourageCard p{
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+
+}
+#encourageSend {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    background: #587b46;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+#encourageSend:hover {
+    background: #426436;
+}
+
+#encourageText {
+    width: 85%;
+    box-sizing: border-box;
+    padding: 14px;
+    padding-bottom: 100px;
+    margin-bottom: 50px;
+    border: 2px solid #8c7551;
+    border-radius: 6px;
+    background: #fffaf0;
+    color: #493d2e;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: text;
+    outline: none;
+}
+
+#encourageText:focus {
+    border-color: #587b46;
 }
