@@ -8,6 +8,9 @@ Water your tree daily to get it to grow. There isn't any need to worry about it 
 No AI was used in the making of this project.
 
 Enjoy. I tried to make a bit more of a difference in atmosphere, but it's just something to again, rest in, if you need it..
-
+https://therealmythdeveloper.github.io/TimeTurns/
 
 - Myth
+
+*According to a psychology experiment on people and positivity, "A positive mindset is the breeding ground for creativity, expansive and visionary thinking, empathy, cooperation, and connection."*
+*García Villas-Boas, Ana. “Positivity Is Not Magic. It’s Science..” IE Insights, 1 Feb. 2022, https://www.ie.edu/insights/articles/positivity-is-not-magic-its-science/. Accessed 30 Nov. 2026.*
